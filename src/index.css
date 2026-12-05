@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens — "Quiet editorial".
+ * Neutrals are shared; --primary switches with the role (student: forest, instructor: indigo)
+ * via [data-role] on <html>, and everything inverts under .dark.
+ */
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-serif: 'Newsreader', Georgia, serif;
+
+    --background: 45 20% 96%;
+    --surface: 40 27% 98%;
+    --foreground: 240 6% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 6% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 6% 10%;
+    --muted: 43 18% 92%;
+    --muted-foreground: 43 4% 32%;
+    --subtle: 43 20% 93%;
+    --subtle-foreground: 42 5% 41%;
+    --faint: 42 8% 70%;
+    --accent: 43 20% 93%;
+    --accent-foreground: 240 6% 10%;
+    --secondary: 43 18% 92%;
+    --secondary-foreground: 240 6% 10%;
+    --border: 42 16% 87%;
+    --input: 42 13% 80%;
+
+    --primary: 170 50% 25%;
+    --primary-hover: 170 52% 19%;
+    --primary-soft: 164 24% 91%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 170 50% 25%;
+
+    --success: 131 39% 30%;
+    --success-soft: 120 25% 92%;
+    --warning: 35 78% 27%;
+    --warning-soft: 40 60% 91%;
+    --danger: 7 57% 41%;
+    --danger-soft: 10 59% 92%;
+    --destructive: 7 57% 41%;
+    --destructive-foreground: 0 0% 100%;
+    --highlight: 17 88% 40%;
+
+    --sidebar: 40 27% 98%;
+    --sidebar-foreground: 240 6% 10%;
+    --sidebar-muted: 43 4% 32%;
+    --sidebar-active: 164 24% 91%;
+    --sidebar-active-foreground: 170 50% 25%;
+    --sidebar-border: 42 16% 87%;
+    --sidebar-hover: 43 20% 93%;
+    --radius: 8px;
+  }
+
+  [data-role='instructor'] {
+    --primary: 230 52% 41%;
+    --primary-hover: 230 55% 33%;
+    --primary-soft: 230 55% 96%;
+    --ring: 230 52% 41%;
+    --sidebar: 228 11% 9%;
+    --sidebar-foreground: 45 10% 94%;
+    --sidebar-muted: 45 5% 71%;
+    --sidebar-active: 231 15% 17%;
+    --sidebar-active-foreground: 0 0% 100%;
+    --sidebar-border: 227 10% 18%;
+    --sidebar-hover: 227 12% 15%;
+  }
+
+  .dark {
+    --background: 225 10% 8%;
+    --surface: 228 9% 11%;
+    --foreground: 43 16% 91%;
+    --card: 228 9% 11%;
+    --card-foreground: 43 16% 91%;
+    --popover: 228 9% 13%;
+    --popover-foreground: 43 16% 91%;
+    --muted: 227 10% 16%;
+    --muted-foreground: 45 4% 64%;
+    --subtle: 227 10% 15%;
+    --subtle-foreground: 45 3% 58%;
+    --faint: 45 3% 38%;
+    --accent: 227 10% 17%;
+    --accent-foreground: 43 16% 91%;
+    --secondary: 227 10% 16%;
+    --secondary-foreground: 43 16% 91%;
+    --border: 227 10% 18%;
+    --input: 227 10% 24%;
+
+    --primary: 166 37% 63%;
+    --primary-hover: 166 40% 70%;
+    --primary-soft: 167 19% 14%;
+    --primary-foreground: 165 35% 9%;
+    --ring: 166 37% 63%;
+
+    --success: 130 35% 62%;
+    --success-soft: 131 20% 14%;
+    --warning: 38 70% 62%;
+    --warning-soft: 35 30% 14%;
+    --danger: 8 70% 66%;
+    --danger-soft: 8 30% 15%;
+    --destructive: 8 65% 55%;
+    --highlight: 20 85% 60%;
+
+    --sidebar: 228 10% 10%;
+    --sidebar-foreground: 43 16% 91%;
+    --sidebar-muted: 45 4% 64%;
+    --sidebar-active: 167 19% 14%;
+    --sidebar-active-foreground: 166 37% 70%;
+    --sidebar-border: 227 10% 18%;
+    --sidebar-hover: 227 10% 15%;
+  }
+
+  .dark[data-role='instructor'] {
+    --primary: 233 100% 84%;
+    --primary-hover: 233 100% 90%;
+    --primary-soft: 231 30% 17%;
+    --primary-foreground: 228 11% 9%;
+    --ring: 233 100% 84%;
+    --sidebar: 228 12% 6%;
+    --sidebar-active: 231 22% 18%;
+    --sidebar-active-foreground: 0 0% 100%;
+  }
+
+  /* Arabic: different faces, no letter-spacing (it breaks letter joining), roomier leading. */
+  html[lang='ar'] {
+    --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    --font-serif: 'Noto Naskh Arabic', Georgia, serif;
+  }
+  html[lang='ar'] * {
+    letter-spacing: 0 !important;
+  }
+  html[lang='ar'] .font-serif {
+    font-weight: 500;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background font-sans text-[15px] text-foreground;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.08em] text-subtle-foreground;
+  }
+  html[lang='ar'] .eyebrow {
+    @apply font-sans text-[13px] normal-case;
+  }
+  .page {
+    @apply mx-auto w-full max-w-content px-5 pb-16 pt-8 sm:px-8 lg:px-12 lg:pt-10;
+  }
+  .panel {
+    @apply rounded-md border bg-card text-card-foreground;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, hsl(var(--muted)) 0, hsl(var(--surface)) 50%, hsl(var(--muted)) 100%);
+    background-size: 800px 100%;
+    @apply animate-shimmer rounded-xs;
+  }
+  .rtl-flip {
+    @apply rtl:-scale-x-100;
+  }
+}
