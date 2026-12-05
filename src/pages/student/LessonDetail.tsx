@@ -53,7 +53,7 @@ function SlidesQr({path, name, sizeBytes}: { path: string; name: string; sizeByt
     return (
         <div className="flex flex-col items-center gap-3 text-center">
             {url ? (
-                <QrCode value={url} size={216} label={t.lesson.scanSlides}/>
+                <QrCode value={url} href={url} size={216} label={t.lesson.scanSlides}/>
             ) : failed ? (
                 <p className="text-[13px] text-danger">{t.lesson.qrLoadFailed}</p>
             ) : (
@@ -68,6 +68,7 @@ function SlidesQr({path, name, sizeBytes}: { path: string; name: string; sizeByt
                 <span
                     className="text-xs text-subtle-foreground">{t.lesson.slidesFile} · {formatBytes(sizeBytes, locale)}</span>
                 <span className="text-xs text-subtle-foreground">{t.lesson.scanSlidesHint}</span>
+                <span className="text-xs font-medium text-primary">{t.lesson.cantScan}</span>
             </div>
         </div>
     );
@@ -84,12 +85,13 @@ function DriveQr({url}: { url: string }) {
     }
     return (
         <div className="flex flex-col items-center gap-3 border-t pt-5 text-center first:border-t-0 first:pt-0">
-            <QrCode value={url} size={184} label={t.lesson.scanDrive}/>
+            <QrCode value={url} href={url} size={184} label={t.lesson.scanDrive}/>
             <div className="flex flex-col gap-1">
                 <span className="text-[13px] font-medium">{t.lesson.scanDrive}</span>
                 <span className="text-xs text-subtle-foreground">{t.lesson.driveTitle}{host && <> · <span
                     dir="ltr">{host}</span></>}</span>
                 <span className="text-xs text-subtle-foreground">{t.lesson.scanDriveHint}</span>
+                <span className="text-xs font-medium text-primary">{t.lesson.cantScan}</span>
             </div>
         </div>
     );

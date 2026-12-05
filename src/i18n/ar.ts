@@ -310,6 +310,7 @@ export const ar: Dict = {
     driveTitle: 'مواد الدرس',
     scanDrive: 'امسح الرمز لفتح المواد الإضافية',
     scanDriveHint: 'يفتح المجلد أو الملف الذي شاركه المحاضر.',
+    cantScan: 'لا يمكنك المسح؟ انقر على الرمز.',
     dataset: 'بيانات مدة الإقامة',
     outline: 'مخطط الدرس',
     lessonNav: 'التنقل بين الدروس',

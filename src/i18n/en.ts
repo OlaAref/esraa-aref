@@ -307,6 +307,7 @@ export const en = {
     driveTitle: 'Lesson materials',
     scanDrive: 'Scan to open the extra materials',
     scanDriveHint: 'Opens the instructor’s shared folder or file.',
+    cantScan: 'Can’t scan? Click the code.',
     dataset: 'Length-of-stay dataset',
     outline: 'Lesson outline',
     lessonNav: 'Lesson navigation',
