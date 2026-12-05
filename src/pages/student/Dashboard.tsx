@@ -25,7 +25,7 @@ export default function StudentDashboard() {
   const done = lessons.filter((x) => x.status === 'completed').length;
     const inProgress = lessons.filter((x) => x.status === 'in_progress' && !x.locked);
   const pending = lessons.filter((x) => x.assessment && (!x.submission || x.submission.status === 'draft') && x.status !== 'not_started');
-  const nextDue = pending.map((x) => x.assessment!).sort((a, b) => a.dueAt.localeCompare(b.dueAt))[0];
+  const nextDue = pending.map((x) => x.assessment!).filter((a) => a.dueAt).sort((a, b) => a.dueAt!.localeCompare(b.dueAt!))[0];
     const resume = [...inProgress].sort((a, b) => (b.progress.lastAccessedAt ?? '').localeCompare(a.progress.lastAccessedAt ?? ''))[0] ?? lessons.find((x) => !x.locked && !x.passed);
   const recent = lessons.filter((x) => x.progress.lastAccessedAt).sort((a, b) => b.progress.lastAccessedAt!.localeCompare(a.progress.lastAccessedAt!)).slice(0, 3);
   const graded = lessons.filter((x) => x.result && x.result.pendingManual === 0);
@@ -38,8 +38,16 @@ export default function StudentDashboard() {
   const upNext: UpNext[] = [];
   for (const x of pending) {
     const a = x.assessment!;
-    const d = daysUntil(a.dueAt);
-    upNext.push({ key: a.id, date: a.dueAt, title: t.dashboard.assessmentFor(x.order), meta: `${t.common.questions(a.questions.length)} · ${t.common.points(a.questions.reduce((s, q) => s + q.points, 0))}`, tag: t.dashboard.dueInDays(d), tone: d <= 5 ? 'danger' : 'warning', to: `/assessments/${a.id}/take` });
+    const d = a.dueAt ? daysUntil(a.dueAt) : null;
+    upNext.push({
+      key: a.id,
+      date: a.dueAt ?? now().toISOString(),
+      title: t.dashboard.assessmentFor(x.order),
+      meta: `${t.common.questions(a.questions.length)} · ${t.common.points(a.questions.reduce((s, q) => s + q.points, 0))}`,
+      tag: d === null ? t.assessment.noDueDate : t.dashboard.dueInDays(d),
+      tone: d === null ? 'neutral' : d <= 5 ? 'danger' : 'warning',
+      to: `/assessments/${a.id}/take`
+    });
   }
   if (resume && resume.presentation && resume.progress.slidePage < resume.presentation.pageCount) {
     upNext.push({ key: 'slides', date: new Date(now().getTime() + 3 * 86400000).toISOString(), title: t.dashboard.finishSlides(resume.order), meta: `${l(resume.title)} · ${t.dashboard.pagesLeft(resume.presentation.pageCount - resume.progress.slidePage)}`, tag: t.status.in_progress, tone: 'warning', to: `/lessons/${resume.id}` });
@@ -94,7 +102,11 @@ export default function StudentDashboard() {
           <StatTile label={t.dashboard.totalLessons} value={lessons.length} note={t.dashboard.inModule} dot="bg-faint" to="/lessons" />
           <StatTile label={t.dashboard.completed} value={done} note={t.dashboard.lessonsUnit} dot="bg-primary" to="/progress" />
           <StatTile label={t.dashboard.inProgress} value={inProgress.length} note={t.dashboard.lessonsUnit} dot="bg-warning" to="/lessons" />
-          <StatTile label={t.dashboard.pending} value={pending.length} note={nextDue ? t.dashboard.nextDue(date(nextDue.dueAt, { day: 'numeric', month: 'short' })) : undefined} dot="bg-danger" to="/assessments" />
+          <StatTile label={t.dashboard.pending} value={pending.length}
+                    note={nextDue ? t.dashboard.nextDue(date(nextDue.dueAt!, {
+                      day: 'numeric',
+                      month: 'short'
+                    })) : undefined} dot="bg-danger" to="/assessments"/>
         </div>
       </section>
 
@@ -168,7 +180,10 @@ export default function StudentDashboard() {
                     style={{ height: `${r ? r.percent : 100}%` }}
                   >
                     <span className={cn('font-mono text-[11px]', r ? 'text-primary-foreground' : 'text-subtle-foreground rtl:font-sans')}>
-                      {r ? `${r.percent}%` : daysUntil(due) >= 0 ? t.dashboard.dueOn(date(due, { day: 'numeric', month: 'short' })) : '—'}
+                      {r ? `${r.percent}%` : due && daysUntil(due) >= 0 ? t.dashboard.dueOn(date(due!, {
+                        day: 'numeric',
+                        month: 'short'
+                      })) : '—'}
                     </span>
                   </div>
                 </div>

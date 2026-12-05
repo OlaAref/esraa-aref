@@ -25,7 +25,7 @@ export default function Assessments() {
           {items.map((x) => {
             const a = x.assessment!;
             const done = x.submission && x.submission.status !== 'draft';
-            const d = daysUntil(a.dueAt);
+              const d = a.dueAt ? daysUntil(a.dueAt) : null;
             const to = done ? `/assessments/${a.id}/results` : `/assessments/${a.id}/take`;
             return (
               <Link key={a.id} to={to} className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border/70 px-6 py-5 transition-colors last:border-0 hover:bg-surface">
@@ -34,7 +34,10 @@ export default function Assessments() {
                   <span className="text-[15px] font-medium">{l(a.title)}</span>
                   <span className="truncate text-[13px] text-subtle-foreground">{l(x.title)} · {t.common.questions(a.questions.length)} · {t.common.points(a.questions.reduce((s, q) => s + q.points, 0))}</span>
                 </span>
-                <span className="text-[13px] text-muted-foreground">{t.assessment.statusDue(date(a.dueAt, { day: 'numeric', month: 'long' }))}</span>
+                  <span className="text-[13px] text-muted-foreground">{t.assessment.statusDue(a.dueAt ? date(a.dueAt, {
+                      day: 'numeric',
+                      month: 'long'
+                  }) : null)}</span>
                 <span className="flex w-40 justify-end">
                   {done && x.result ? (
                     <Badge tone={x.result.pendingManual ? 'warning' : 'success'}>{x.result.pendingManual ? t.results.pendingReview : `${t.status.graded} · ${x.result.percent}%`}</Badge>

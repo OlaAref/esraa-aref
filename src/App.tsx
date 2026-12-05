@@ -11,6 +11,7 @@ import type { RouteHandle } from '@/layouts/AppLayout';
 
 const crumb = (f: (t: Dict) => string): RouteHandle => ({ crumb: f });
 
+const About = lazy(() => import('@/pages/About'));
 const Login = lazy(() => import('@/pages/auth/Login'));
 const Register = lazy(() => import('@/pages/auth/Register'));
 const ForgotPassword = lazy(() => import('@/pages/auth/ForgotPassword'));
@@ -111,6 +112,7 @@ const router = createBrowserRouter([
               { path: '/teach/submissions', element: <S><Submissions /></S>, handle: crumb((t) => t.nav.submissions) },
             ],
           },
+          {path: '/about', element: <S><About/></S>, handle: crumb((t) => t.nav.about)},
           { path: '/settings', element: <S><Settings /></S>, handle: crumb((t) => t.nav.settings) },
           { path: '*', element: <S><NotFound /></S> },
         ],

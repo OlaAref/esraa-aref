@@ -148,6 +148,7 @@ export const peopleService = {
       }
       const nowMs = Date.now();
       for (const a of assessments) {
+          if (!a.dueAt) continue;
         const due = new Date(a.dueAt).getTime();
         const sub = submissions.find((s) => s.assessmentId === a.id);
         if (due > nowMs && due - nowMs < 3 * 86400000 && (!sub || sub.status === 'draft'))

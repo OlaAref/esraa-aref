@@ -1,4 +1,15 @@
-import { BookOpen, ClipboardCheck, Inbox, Layers, LayoutGrid, ListChecks, SlidersHorizontal, TrendingUp, type LucideIcon } from 'lucide-react';
+import {
+  BookOpen,
+  UserRound,
+  ClipboardCheck,
+  Inbox,
+  Layers,
+  LayoutGrid,
+  ListChecks,
+  SlidersHorizontal,
+  TrendingUp,
+  type LucideIcon
+} from 'lucide-react';
 import type { Dict } from '@/i18n/en';
 import type { Role } from '@/types';
 
@@ -20,7 +31,10 @@ export const navByRole: Record<Role, { main: NavItem[]; account: NavItem[] }> = 
       { to: '/assessments', label: (t) => t.nav.assessments, icon: ClipboardCheck, badge: 'pendingAssessments' },
       { to: '/progress', label: (t) => t.nav.progress, icon: TrendingUp, flip: true },
     ],
-    account: [{ to: '/settings', label: (t) => t.nav.settings, icon: SlidersHorizontal }],
+    account: [
+      {to: '/about', label: (t) => t.nav.about, icon: UserRound},
+      {to: '/settings', label: (t) => t.nav.settings, icon: SlidersHorizontal},
+    ],
   },
   instructor: {
     main: [
@@ -29,7 +43,10 @@ export const navByRole: Record<Role, { main: NavItem[]; account: NavItem[] }> = 
       { to: '/teach/assessments', label: (t) => t.nav.assessmentManagement, icon: ListChecks, flip: true },
       { to: '/teach/submissions', label: (t) => t.nav.submissions, icon: Inbox, badge: 'toGrade' },
     ],
-    account: [{ to: '/settings', label: (t) => t.nav.settings, icon: SlidersHorizontal }],
+    account: [
+      {to: '/about', label: (t) => t.nav.about, icon: UserRound},
+      {to: '/settings', label: (t) => t.nav.settings, icon: SlidersHorizontal},
+    ],
   },
 };
 

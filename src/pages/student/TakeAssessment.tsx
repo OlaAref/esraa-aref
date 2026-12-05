@@ -140,7 +140,14 @@ export default function TakeAssessment() {
   const totalPts = questions.reduce((s, x) => s + x.points, 0);
   const missing = questions.map((x, i) => (hasAnswer({ answers }, x) ? null : i + 1)).filter((x): x is number => x !== null);
   const flagCount = Object.values(flagged).filter(Boolean).length;
-  const due = date(a.dueAt, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hour12: false });
+  const due = a.dueAt ? date(a.dueAt, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  }) : null;
 
   const setAnswer = (v: AnswerValue) => {
     setAnswers((s) => ({ ...s, [q.id]: v }));

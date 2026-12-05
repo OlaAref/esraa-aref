@@ -74,7 +74,8 @@ export interface Assessment {
   id: string;
   lessonId: string;
   title: LocalizedText;
-  dueAt: string;
+  /** ISO deadline, or null when the assessment has no due date. */
+  dueAt: string | null;
   attempts: number;
   passPercent: number;
   questions: Question[];

@@ -53,13 +53,13 @@ export default function InstructorDashboard() {
   const stat = new Map(lessonStats.map((x) => [x.lessonId, x]));
 
   // Expected progress: share of published lessons whose assessment deadline has passed.
-  const pastDue = ls.filter((x) => x.published && assessments.some((a) => a.lessonId === x.id && new Date(a.dueAt).getTime() < Date.now())).length;
+    const pastDue = ls.filter((x) => x.published && assessments.some((a) => a.lessonId === x.id && a.dueAt && new Date(a.dueAt).getTime() < Date.now())).length;
   const expected = published ? Math.round((pastDue / published) * 100) : 0;
   const attention = students.filter((s) => studentFlag(s, expected)).sort((a, b) => a.progressPercent - b.progressPercent).slice(0, 8);
 
   // Distribution for the most recent assessment with released grades.
   const gradedFor = (aid: string) => submissions.filter((x) => x.assessmentId === aid && x.status === 'graded');
-  const distA = [...assessments].filter((a) => gradedFor(a.id).length > 0).sort((a, b) => b.dueAt.localeCompare(a.dueAt))[0];
+    const distA = [...assessments].filter((a) => gradedFor(a.id).length > 0).sort((a, b) => (b.dueAt ?? '9999').localeCompare(a.dueAt ?? '9999'))[0];
   const scores = distA ? gradedFor(distA.id).map((x) => computeResult(distA, x).percent) : [];
   const dist = BANDS.map((b, i) => ({ band: b, count: scores.filter((p) => band(p) === i).length }));
   const maxBand = Math.max(1, ...dist.map((d) => d.count));

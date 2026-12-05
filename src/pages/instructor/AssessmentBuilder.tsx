@@ -138,17 +138,40 @@ export default function AssessmentBuilder() {
               </Field>
               <div className="grid grid-cols-2 gap-2.5">
                 <Field label={t.builder.dueDate} htmlFor="ab-due">
-                  <Input id="ab-due" type="date" className="h-10" value={draft.dueAt.slice(0, 10)} onChange={(e) => setDraft({ ...draft, dueAt: `${e.target.value}T21:59:00Z` })} />
+                    <div className="flex flex-col gap-2">
+                        <Input id="ab-due" type="date" className="h-10" disabled={!draft.dueAt}
+                               value={draft.dueAt ? draft.dueAt.slice(0, 10) : ''}
+                               onChange={(e) => e.target.value && setDraft({
+                                   ...draft,
+                                   dueAt: `${e.target.value}T21:59:00Z`
+                               })}/>
+                        <label className="flex items-center gap-2 text-[13px] text-muted-foreground">
+                            <input type="checkbox" className="size-4 accent-[hsl(var(--primary))]"
+                                   checked={!draft.dueAt} onChange={(e) => setDraft({
+                                ...draft,
+                                dueAt: e.target.checked ? null : new Date(Date.now() + 14 * 86400000).toISOString()
+                            })}/>
+                            {t.builder.noDueDate}
+                        </label>
+                    </div>
                 </Field>
-                <Field label={t.builder.attempts}>
-                  <Select value={String(draft.attempts)} onValueChange={(v) => setDraft({ ...draft, attempts: Number(v) })}>
-                    <SelectTrigger aria-label={t.builder.attempts}><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="1">1</SelectItem>
-                      <SelectItem value="2">2</SelectItem>
-                      <SelectItem value="0">{t.builder.unlimited}</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <Field label={t.builder.attempts} htmlFor="ab-attempts">
+                      <div className="flex flex-col gap-2">
+                          <Input id="ab-attempts" type="number" min={1} step={1} inputMode="numeric"
+                                 aria-label={t.builder.attemptsCount} className="h-10" disabled={draft.attempts === 0}
+                                 value={draft.attempts === 0 ? '' : draft.attempts}
+                                 placeholder={draft.attempts === 0 ? t.builder.unlimited : undefined}
+                                 onChange={(e) => setDraft({
+                                     ...draft,
+                                     attempts: Math.max(1, Math.floor(Number(e.target.value)) || 1)
+                                 })}/>
+                          <label className="flex items-center gap-2 text-[13px] text-muted-foreground">
+                              <input type="checkbox" className="size-4 accent-[hsl(var(--primary))]"
+                                     checked={draft.attempts === 0}
+                                     onChange={(e) => setDraft({...draft, attempts: e.target.checked ? 0 : 1})}/>
+                              {t.builder.unlimited}
+                          </label>
+                      </div>
                 </Field>
               </div>
               <Field label={t.builder.passMark} htmlFor="ab-pass">

@@ -173,7 +173,16 @@ export default function LessonDetail() {
     { title: t.lesson.introduction, meta: t.lesson.introMeta, href: '#intro', done: true },
     lesson.presentation && { title: t.lesson.slides, meta: pages ? t.lesson.pageOf(page, pages) : t.lesson.openingPdf, href: '#slides', done: pages > 0 && page >= pages, active: true },
     lesson.videoUrl && { title: t.lesson.lecture, meta: videoLen > 1 ? t.lesson.timeOf(formatClock(seconds), formatClock(videoLen)) : t.lesson.watched(watchedPercent(seconds, videoLen)), href: '#video', done: videoLen > 0 && seconds >= videoLen - 5, active: true },
-    a && { title: t.lesson.assessment, meta: graded ? t.status.graded : submitted ? t.status.submitted : `${t.status.not_started} · ${date(a.dueAt, { day: 'numeric', month: 'short' })}`, href: '#assessment', done: !!submitted, active: false },
+      a && {
+          title: t.lesson.assessment,
+          meta: graded ? t.status.graded : submitted ? t.status.submitted : `${t.status.not_started} · ${a.dueAt ? date(a.dueAt, {
+              day: 'numeric',
+              month: 'short'
+          }) : t.assessment.noDueDate}`,
+          href: '#assessment',
+          done: !!submitted,
+          active: false
+      },
   ].filter(Boolean) as Array<{ title: string; meta: string; href: string; done: boolean; active?: boolean }>;
 
   return (
@@ -265,7 +274,12 @@ export default function LessonDetail() {
                       <span className="font-serif text-2xl">{l(a.title)}</span>
                       {graded ? <Badge tone="success">{t.status.graded}</Badge> : submitted ? <Badge tone="primary">{t.status.submitted}</Badge> : lesson.submission ? <Badge tone="warning">{t.status.in_progress}</Badge> : <Badge>{t.status.not_started}</Badge>}
                     </div>
-                    <span className="text-[13px] text-muted-foreground">{t.lesson.assessmentMeta(a.questions.length, totalPts, date(a.dueAt, { weekday: 'long', day: 'numeric', month: 'long' }))}</span>
+                      <span
+                          className="text-[13px] text-muted-foreground">{t.lesson.assessmentMeta(a.questions.length, totalPts, a.dueAt ? date(a.dueAt, {
+                          weekday: 'long',
+                          day: 'numeric',
+                          month: 'long'
+                      }) : null)}</span>
                   </div>
                   {submitted ? (
                       <div className="flex flex-wrap gap-2.5">

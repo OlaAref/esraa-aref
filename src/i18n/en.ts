@@ -48,6 +48,7 @@ export const en = {
     assessments: 'Assessments',
     progress: 'Progress',
     settings: 'Settings',
+      about: 'About me',
     lessonManagement: 'Lesson management',
     assessmentManagement: 'Assessment management',
     submissions: 'Submissions',
@@ -284,7 +285,7 @@ export const en = {
     caption: '…and notice how the spread of the residuals fans out as the fitted values grow.',
     noVideo: 'The lecture recording for this lesson isn’t available yet.',
     assessment: 'Assessment',
-    assessmentMeta: (q: number, p: number, due: string) => `${q} questions · ${p} points · about 20 minutes · due ${due} · 1 attempt`,
+      assessmentMeta: (q: number, p: number, due: string | null) => `${q} questions · ${p} points · about 20 minutes${due ? ` · due ${due}` : ' · no due date'}`,
     start: 'Start assessment',
     continue: 'Continue assessment',
     viewResults: 'View results',
@@ -339,7 +340,7 @@ export const en = {
     legendCurrent: 'Current',
     legendFlagged: 'Flagged for review',
     oneAttempt: 'One attempt',
-    oneAttemptBody: (due: string) => `Your answers are saved as you go. You can leave and come back before ${due}.`,
+      oneAttemptBody: (due: string | null) => (due ? `Your answers are saved as you go. You can leave and come back before ${due}.` : 'Your answers are saved as you go. You can leave and come back any time.'),
     questionOf: (n: number, t: number) => `Question ${n} of ${t}`,
     flag: 'Flag for review',
     flagged: 'Flagged',
@@ -373,7 +374,8 @@ export const en = {
     alreadySubmitted: 'You’ve already submitted this assessment.',
     choose: 'Choose an assessment',
     chooseSub: 'Assessments for every published lesson. Open one to continue or see your results.',
-    statusDue: (d: string) => `Due ${d}`,
+      statusDue: (d: string | null) => (d ? `Due ${d}` : 'No due date'),
+      noDueDate: 'No due date',
     open: 'Open',
   },
 
@@ -556,6 +558,8 @@ export const en = {
     dueDate: 'Due date',
     attempts: 'Attempts',
     unlimited: 'Unlimited',
+      noDueDate: 'No due date',
+      attemptsCount: 'Number of attempts',
     passMark: 'Pass mark',
     questions: 'Questions',
     untitled: 'Untitled question',
@@ -640,6 +644,64 @@ export const en = {
     selectOne: 'Select a submission to review it.',
   },
 
+    about: {
+        eyebrow: 'ABOUT ME',
+        photoAlt: 'Photo of Esraa Aref',
+        hello: 'Hello, I’m Esraa Abo El-Ela Ahmed Aref.',
+        role: 'Master’s researcher in Research Methods And Teaching Approaches (Educational Technology)',
+        faculty: 'Faculty of Education – Tanta University',
+        storyTitle: 'My story',
+        story: [
+            'I’m a postgraduate researcher interested in how immersive technology can make learning clearer, more engaging and more personal. This platform is the practical part of my Master’s research, and you are the people who make it meaningful.',
+            'Hologram technology is hard to learn from a book alone. So I built a space where you can read the slides, watch the lecture, test yourself and get feedback from your instructor, all at your own pace, in English or Arabic.',
+        ],
+        glanceTitle: 'At a glance',
+        glance: [
+            {label: 'Degree', value: 'Master’s · Educational Technology'},
+            {label: 'University', value: 'Tanta University'},
+            {label: 'Faculty', value: 'Faculty of Education'},
+            {label: 'Research focus', value: 'Augmented reality and hologram technology'},
+            {label: 'Languages', value: 'English · العربية'},
+        ],
+        thesisLabel: 'THESIS TITLE',
+        thesis: 'Design an E-learning Environment Based on Augmented Reality to Develop Skills Design and Production of Hologram Technology for Postgraduate Students',
+        thesisBody: 'The study builds this learning environment and measures whether it helps postgraduate students design and produce holograms with confidence.',
+        doTitle: 'What you can do here',
+        doItems: [
+            {
+                title: 'Learn at your pace',
+                body: 'Slides and recorded lectures for every lesson. Pick up exactly where you stopped.'
+            },
+            {
+                title: 'Practise and test yourself',
+                body: 'Short assessments after each lesson. Pass to unlock the next one, and retake if you need to.'
+            },
+            {
+                title: 'Get real feedback',
+                body: 'Your instructor marks written answers and leaves comments you can learn from.'
+            },
+        ],
+        supervisedBy: 'Supervised by',
+        supervisors: [
+            {
+                name: 'Prof. Dr. Saad Mohamed Emam Saeed',
+                lines: ['Professor of Educational Technology (Emeritus)', 'Former Director of the E-Learning Center, Tanta University']
+            },
+            {
+                name: 'Dr. Mohamed Ahmed Kamona',
+                lines: ['Lecturer of Educational Technology (Emeritus)', 'Faculty of Education – Tanta University']
+            },
+            {
+                name: 'Dr. Yousra El-Sayed Mohamed Amer El-Wakil',
+                lines: ['Lecturer of Educational Technology', 'Faculty of Education – Tanta University']
+            },
+        ],
+        helloTitle: 'Say hello',
+        helloBody: 'Questions about the platform, the research, or a lesson? Write to me and I’ll reply as soon as I can. If you’d like to take part in the study, I’d love to hear from you.',
+        message: 'Send me a message',
+        mailSubject: 'EsraaAref platform',
+        backToLessons: 'Back to lessons',
+    },
   settings: {
     profile: 'Profile',
     nameLabel: 'Full name',
