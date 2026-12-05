@@ -31,6 +31,8 @@ export interface Lesson {
   presentation: PresentationFile | null;
   videoUrl: string | null;
   videoDurationSeconds: number;
+  /** Optional external materials link (e.g. Google Drive), shown to students as a QR code. */
+  resourceUrl: string | null;
   published: boolean;
   updatedAt: string; // ISO date
 }

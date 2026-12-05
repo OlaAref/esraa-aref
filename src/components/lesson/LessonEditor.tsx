@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogDescription, DialogTitle, SheetContent } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import {QrCode} from '@/components/common/QrCode';
 import { Field } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -29,6 +30,7 @@ export function newLessonDraft(order: number): LessonDraft {
     presentation: null,
     videoUrl: null,
     videoDurationSeconds: 0,
+    resourceUrl: null,
     published: false,
   };
 }
@@ -101,6 +103,7 @@ export function LessonEditor({ open, onOpenChange, initial, maxOrder, saving, on
   const isNew = !d.id;
   const titleMissing = !d.title.en.trim() && !d.title.ar.trim();
   const videoInvalid = !!d.videoUrl && !/^https:\/\/\S+$/.test(d.videoUrl);
+  const resourceInvalid = !!d.resourceUrl && !/^https:\/\/\S+$/.test(d.resourceUrl);
   const setText = (k: 'title' | 'summary' | 'description', v: string) => setD((x) => ({ ...x, [k]: { ...x[k], [lang]: v } }));
 
   async function startUpload(file: File) {
@@ -129,7 +132,7 @@ export function LessonEditor({ open, onOpenChange, initial, maxOrder, saving, on
 
   async function save() {
     setTried(true);
-    if (titleMissing || videoInvalid || upload) return toast.error(t.manage.fixFields);
+    if (titleMissing || videoInvalid || resourceInvalid || upload) return toast.error(t.manage.fixFields);
     let videoDurationSeconds = d.videoUrl === initial?.videoUrl ? d.videoDurationSeconds : 0;
     if (d.videoUrl && !videoDurationSeconds) {
       setProbing(true);
@@ -148,6 +151,7 @@ export function LessonEditor({ open, onOpenChange, initial, maxOrder, saving, on
       description: fill(d.description),
       objectives: d.objectives.filter((o) => o.en.trim() || o.ar.trim()).map(fill),
       videoDurationSeconds: d.videoUrl ? videoDurationSeconds : 0,
+      resourceUrl: d.resourceUrl?.trim() || null,
     });
   }
 
@@ -268,6 +272,21 @@ export function LessonEditor({ open, onOpenChange, initial, maxOrder, saving, on
           <Field label={t.manage.videoUrl} htmlFor="le-video" error={tried && videoInvalid && t.manage.videoError}>
             <Input id="le-video" type="url" dir="ltr" value={d.videoUrl ?? ''} onChange={(e) => setD((x) => ({ ...x, videoUrl: e.target.value || null }))} placeholder="https://media.university.edu/…" invalid={tried && videoInvalid} className="rtl:text-right" />
             <span className="text-xs text-subtle-foreground">{t.manage.videoHint}</span>
+          </Field>
+
+          <Field label={t.manage.resourceUrl} htmlFor="le-resource"
+                 error={tried && resourceInvalid && t.manage.resourceError}>
+            <Input id="le-resource" type="url" dir="ltr" value={d.resourceUrl ?? ''}
+                   onChange={(e) => setD((x) => ({...x, resourceUrl: e.target.value.trim() || null}))}
+                   placeholder="https://drive.google.com/…" invalid={tried && resourceInvalid}
+                   className="rtl:text-right"/>
+            <span className="text-xs text-subtle-foreground">{t.manage.resourceHint}</span>
+            {d.resourceUrl && !resourceInvalid && (
+                <div className="flex items-center gap-3 pt-1">
+                  <QrCode value={d.resourceUrl} size={88} label={t.manage.resourceQrPreview} className="p-1.5"/>
+                  <span className="text-xs text-subtle-foreground">{t.manage.resourceQrPreview}</span>
+                </div>
+            )}
           </Field>
 
           <label className="flex items-center justify-between gap-4 rounded-md border p-4">

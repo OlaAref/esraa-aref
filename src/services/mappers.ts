@@ -21,6 +21,7 @@ export function toLesson(r: Row): Lesson {
       : null,
     videoUrl: r.video_url ?? null,
     videoDurationSeconds: r.video_duration_seconds ?? 0,
+    resourceUrl: r.resource_url ?? null,
     published: !!r.published,
     updatedAt: r.updated_at,
   };
@@ -39,6 +40,7 @@ export function fromLesson(l: Omit<Lesson, 'id' | 'updatedAt' | 'order'>) {
     presentation_pages: l.presentation?.pageCount ?? 0,
     video_url: l.videoUrl,
     video_duration_seconds: l.videoUrl ? l.videoDurationSeconds : 0,
+    resource_url: l.resourceUrl,
     published: l.published,
   };
 }

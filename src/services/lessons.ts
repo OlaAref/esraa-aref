@@ -115,8 +115,11 @@ export const lessonService = {
   },
 
   /** Short-lived URL for viewing or downloading a lesson PDF. */
-  async presentationUrl(path: string, download?: string): Promise<string> {
-    const { data, error } = await supabase.storage.from(PRESENTATIONS_BUCKET).createSignedUrl(path, 3600, download ? { download } : undefined);
+  async presentationUrl(path: string, download?: string, ttlSeconds = 3600): Promise<string> {
+    const {
+      data,
+      error
+    } = await supabase.storage.from(PRESENTATIONS_BUCKET).createSignedUrl(path, ttlSeconds, download ? {download} : undefined);
     if (error) throw error;
     return data.signedUrl;
   },

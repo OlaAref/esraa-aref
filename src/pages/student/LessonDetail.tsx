@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, ClipboardCheck, Clock, FileText, Monitor, Play } from 'lucide-react';
 import { EmptyState } from '@/components/common/EmptyState';
+import {QrCode} from '@/components/common/QrCode';
 import { SectionHeading } from '@/components/common/PageHeader';
 import { ErrorState, PageSkeleton } from '@/components/common/States';
 import { LessonStatusBadge } from '@/components/common/StatusBadge';
@@ -28,6 +29,70 @@ function computePercent(l: StudentLesson, page: number, pages: number, seconds: 
   const video = l.videoUrl ? (videoLen ? Math.min(1, seconds / videoLen) : 0) : 1;
   const assessment = !l.assessment || (l.submission && l.submission.status !== 'draft') ? 1 : 0;
   return Math.round(slides * 40 + video * 40 + assessment * 20);
+}
+
+/** QR code that downloads the lesson PDF when scanned (signed link, valid 24 hours). */
+function SlidesQr({path, name, sizeBytes}: { path: string; name: string; sizeBytes: number }) {
+    const {t, locale} = useI18n();
+    const [url, setUrl] = useState<string | null>(null);
+    const [failed, setFailed] = useState(false);
+
+    useEffect(() => {
+        let live = true;
+        setUrl(null);
+        setFailed(false);
+        lessonService.presentationUrl(path, name, 24 * 3600).then(
+            (u) => live && setUrl(u),
+            () => live && setFailed(true),
+        );
+        return () => {
+            live = false;
+        };
+    }, [path, name]);
+
+    return (
+        <div className="flex flex-col items-center gap-3 text-center">
+            {url ? (
+                <QrCode value={url} size={216} label={t.lesson.scanSlides}/>
+            ) : failed ? (
+                <p className="text-[13px] text-danger">{t.lesson.qrLoadFailed}</p>
+            ) : (
+                <div className="size-[236px] animate-pulse rounded-md border bg-muted" aria-hidden/>
+            )}
+            <div className="flex flex-col gap-1">
+        <span className="inline-flex items-center justify-center gap-2 text-[13px] font-medium">
+          <span
+              className="flex h-5 items-center rounded-xs bg-danger-soft px-1.5 text-[9px] font-bold text-danger">PDF</span>
+            {t.lesson.scanSlides}
+        </span>
+                <span
+                    className="text-xs text-subtle-foreground">{t.lesson.slidesFile} · {formatBytes(sizeBytes, locale)}</span>
+                <span className="text-xs text-subtle-foreground">{t.lesson.scanSlidesHint}</span>
+            </div>
+        </div>
+    );
+}
+
+/** QR code for the optional extra-materials link (e.g. Google Drive) the instructor attached. */
+function DriveQr({url}: { url: string }) {
+    const {t} = useI18n();
+    let host = '';
+    try {
+        host = new URL(url).hostname;
+    } catch {
+        /* keep empty */
+    }
+    return (
+        <div className="flex flex-col items-center gap-3 border-t pt-5 text-center first:border-t-0 first:pt-0">
+            <QrCode value={url} size={184} label={t.lesson.scanDrive}/>
+            <div className="flex flex-col gap-1">
+                <span className="text-[13px] font-medium">{t.lesson.scanDrive}</span>
+                <span className="text-xs text-subtle-foreground">{t.lesson.driveTitle}{host && <> · <span
+                    dir="ltr">{host}</span></>}</span>
+                <span className="text-xs text-subtle-foreground">{t.lesson.scanDriveHint}</span>
+            </div>
+        </div>
+    );
 }
 
 export default function LessonDetail() {
@@ -252,17 +317,12 @@ export default function LessonDetail() {
               ))}
             </ol>
           </div>
-          {lesson.presentation && (
-            <div className="panel flex flex-col gap-3 p-5">
+            {(lesson.presentation || lesson.resourceUrl) && (
+                <div className="panel flex flex-col gap-5 p-5">
               <span className="text-sm font-semibold">{t.lesson.resources}</span>
-              <button
-                type="button"
-                onClick={() => lessonService.presentationUrl(lesson.presentation!.path, lesson.presentation!.name).then((href) => window.location.assign(href), () => undefined)}
-                className="flex h-11 items-center gap-2.5 rounded-sm border px-3 text-start text-[13px] hover:bg-accent">
-                <span className="flex size-7 items-center justify-center rounded-xs bg-danger-soft text-[9px] font-bold text-danger">PDF</span>
-                <span className="flex-1">{t.lesson.slidesFile}</span>
-                <span className="text-xs text-subtle-foreground">{formatBytes(lesson.presentation.sizeBytes, locale)}</span>
-              </button>
+                    {lesson.presentation && <SlidesQr path={lesson.presentation.path} name={lesson.presentation.name}
+                                                      sizeBytes={lesson.presentation.sizeBytes}/>}
+                    {lesson.resourceUrl && <DriveQr url={lesson.resourceUrl}/>}
             </div>
           )}
         </aside>
