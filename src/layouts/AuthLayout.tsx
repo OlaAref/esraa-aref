@@ -99,9 +99,9 @@ function WaveBackground() {
 export function AuthLayout() {
     const {t, l, dir} = useI18n();
   return (
-    <div className="flex min-h-screen flex-wrap bg-background">
+      <div className="flex min-h-screen flex-col bg-background lg:flex-row lg:flex-wrap">
         <aside
-            className="relative hidden bg-[#0A1048] flex-[1_1_520px] flex-col justify-between gap-12 overflow-hidden px-[clamp(32px,5vw,72px)] py-12 text-[#F2F1EE] lg:flex">
+            className="relative order-2 flex flex-none flex-col justify-between gap-8 overflow-hidden bg-[#0A1048] px-6 py-10 text-[#F2F1EE] lg:order-1 lg:flex-[1_1_520px] lg:gap-12 lg:px-[clamp(32px,5vw,72px)] lg:py-12">
             <WaveBackground/>
         <div
           aria-hidden
@@ -109,17 +109,18 @@ export function AuthLayout() {
           style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px)', backgroundSize: '48px 48px' }}
         />
             <div className="relative flex h-[60px] items-center gap-3.5">
-                <LogoMark className="size-[46px] rounded-[9px] bg-[#F2F1EE] text-[#17171A] [&_svg]:size-[25px]"/>
-                <Wordmark className="text-[34px]"/>
+                <LogoMark
+                    className="size-10 rounded-lg bg-[#F2F1EE] text-[#17171A] [&_svg]:size-[22px] lg:size-[46px] lg:rounded-[9px] lg:[&_svg]:size-[25px]"/>
+                <Wordmark className="text-[28px] lg:text-[34px]"/>
         </div>
             <div className="relative my-auto flex max-w-[520px] flex-col gap-7">
-                <h2 className="font-serif text-[clamp(24px,2.3vw,32px)] leading-[1.3] tracking-[-0.01em] rtl:leading-[1.7]">{t.auth.tagline}</h2>
+                <h2 className="font-serif text-xl lg:text-[clamp(24px,2.3vw,32px)] leading-[1.3] tracking-[-0.01em] rtl:leading-[1.7]">{t.auth.tagline}</h2>
                 <div className="flex max-w-[520px] flex-col gap-3.5">
                     <span className="eyebrow !text-white/60">{l({en: 'SUPERVISED BY', ar: 'تحت إشراف'})}</span>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         {supervisors.map((s, i) => (
                             <div key={i}
-                                 className={cn('flex flex-col gap-1.5 rounded-md border border-white/[.18] bg-white/[.08] backdrop-blur-[10px] p-5', i === supervisors.length - 1 && supervisors.length % 2 === 1 && 'col-span-2')}>
+                                 className={cn('flex flex-col gap-1.5 rounded-md border border-white/[.18] bg-white/[.08] backdrop-blur-[10px] p-5', i === supervisors.length - 1 && supervisors.length % 2 === 1 && 'sm:col-span-2')}>
                                 <span
                                     className="font-serif text-xl leading-snug text-[#F2F1EE] rtl:leading-normal">{l(s.name)}</span>
                                 <span className="text-sm leading-relaxed text-white/70 rtl:leading-loose">
@@ -131,7 +132,8 @@ export function AuthLayout() {
                 </div>
             </div>
       </aside>
-        <main className="relative flex flex-[1_1_480px] items-center justify-center px-6 pb-20 pt-28">
+          <main
+              className="relative order-1 flex flex-none items-start justify-center lg:order-2 lg:flex-[1_1_480px] px-6 pb-28 pt-28 lg:items-center lg:pb-20">
             <div dir="ltr" className="absolute inset-x-6 top-6 flex h-[60px] items-center justify-between gap-4">
                 <img src="/tanta-logo.png" alt={l({en: 'Tanta University', ar: 'جامعة طنطا'})} width={180} height={60}
                      className="h-[60px] w-[180px] max-w-[45%] object-contain object-left"/>
@@ -144,7 +146,6 @@ export function AuthLayout() {
                 </div>
         </div>
         <div className="w-full max-w-[400px]">
-            <span className="mb-6 flex items-center gap-2 lg:hidden"><LogoMark/><Wordmark/></span>
           <Outlet />
         </div>
             <LanguageSwitch className="absolute bottom-6 end-6"/>

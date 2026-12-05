@@ -122,7 +122,8 @@ export default function Register() {
       <Button type="submit" size="lg" loading={loading}>{loading ? t.auth.creating : t.auth.createAccount}</Button>
       <p className="text-center text-xs leading-relaxed text-subtle-foreground">{t.auth.studentNote}</p>
       <p className="text-center text-sm text-muted-foreground">
-        {t.auth.haveAccount} <Link to="/login" className="font-medium text-primary hover:underline">{t.auth.signIn}</Link>
+          {t.auth.haveAccount} <Link to="/login"
+                                     className="inline-block py-2.5 -my-2.5 font-medium text-primary hover:underline">{t.auth.signIn}</Link>
       </p>
     </form>
   );

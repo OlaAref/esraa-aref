@@ -75,7 +75,8 @@ export default function Login() {
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between">
           <Label htmlFor="password">{t.auth.password}</Label>
-          <Link to="/forgot-password" className="text-[13px] font-medium text-primary hover:underline">{t.auth.forgot}</Link>
+          <Link to="/forgot-password"
+                className="inline-block py-2.5 -my-2.5 text-[13px] font-medium text-primary hover:underline">{t.auth.forgot}</Link>
         </div>
         <div className="relative">
           <Input id="password" type={show ? 'text' : 'password'} dir="ltr" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="h-[46px] pe-16 text-[15px]" />
@@ -86,7 +87,8 @@ export default function Login() {
       </div>
       <Button type="submit" size="lg" loading={loading}>{loading ? t.auth.signingIn : t.auth.signIn}</Button>
       <p className="text-center text-sm text-muted-foreground">
-        {t.auth.newHere} <Link to="/register" className="font-medium text-primary hover:underline">{t.auth.createAccount}</Link>
+        {t.auth.newHere} <Link to="/register"
+                               className="inline-block py-2.5 -my-2.5 font-medium text-primary hover:underline">{t.auth.createAccount}</Link>
       </p>
     </form>
   );
