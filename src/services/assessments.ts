@@ -48,6 +48,7 @@ export const assessmentService = {
       p: {
         id: a.id,
         lessonId: a.lessonId,
+          isFinal: a.isFinal,
         title: a.title,
         dueAt: a.dueAt,
         attempts: a.attempts,

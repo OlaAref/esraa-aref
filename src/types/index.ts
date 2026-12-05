@@ -72,7 +72,9 @@ export interface Question {
 
 export interface Assessment {
   id: string;
-  lessonId: string;
+  /** Null for the course-wide final test. */
+  lessonId: string | null;
+  isFinal: boolean;
   title: LocalizedText;
   /** ISO deadline, or null when the assessment has no due date. */
   dueAt: string | null;

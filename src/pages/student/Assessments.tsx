@@ -43,7 +43,7 @@ export default function Assessments() {
                     <Badge tone={x.result.pendingManual ? 'warning' : 'success'}>{x.result.pendingManual ? t.results.pendingReview : `${t.status.graded} · ${x.result.percent}%`}</Badge>
                   ) : x.submission ? (
                     <Badge tone="warning">{t.status.in_progress}</Badge>
-                  ) : d >= 0 && d <= 7 ? (
+                  ) : d !== null && d >= 0 && d <= 7 ? (
                     <Badge tone="danger">{t.dashboard.dueInDays(d)}</Badge>
                   ) : (
                     <Badge>{t.status.not_started}</Badge>

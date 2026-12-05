@@ -70,7 +70,8 @@ export function toAssessment(r: Row, keys: Map<string, { correctIndex: number | 
     });
   return {
     id: r.id,
-    lessonId: r.lesson_id,
+      lessonId: r.lesson_id ?? null,
+      isFinal: !!r.is_final,
     title: lt(r.title),
     dueAt: r.due_at,
     attempts: r.attempts,

@@ -131,7 +131,10 @@ export default function TakeAssessment() {
   if (!assessment.data) {
     return <div className="page"><EmptyState title={t.common.notFoundTitle} body={t.assessment.notFound} action={<Button variant="secondary" asChild><Link to="/assessments">{t.nav.assessments}</Link></Button>} /></div>;
   }
-    if (studentLessons.data?.find((x) => x.id === assessment.data!.lessonId)?.locked) return <Navigate
+  if (assessment.data.isFinal) {
+    if (user?.role !== 'instructor' && !studentLessons.data?.every((x) => x.passed)) return <Navigate to="/final-test"
+                                                                                                      replace/>;
+  } else if (studentLessons.data?.find((x) => x.id === assessment.data!.lessonId)?.locked) return <Navigate
         to={`/lessons/${assessment.data.lessonId}`} replace/>;
   if (existing.data && existing.data.status !== 'draft') return <Navigate to={`/assessments/${assessmentId}/results`} replace />;
 
@@ -171,7 +174,7 @@ export default function TakeAssessment() {
       await submit.mutateAsync({ assessmentId: a.id, studentId, answers });
     } catch (err) {
       if (err instanceof SubmissionError && err.code === 'already_submitted') navigate(`/assessments/${a.id}/results`, { replace: true });
-        if (err instanceof SubmissionError && err.code === 'locked') navigate(`/lessons/${a.lessonId}`, {replace: true});
+      if (err instanceof SubmissionError && err.code === 'locked') navigate(a.isFinal ? '/final-test' : `/lessons/${a.lessonId}`, {replace: true});
       return;
     }
     localStorage.removeItem(LOCAL_KEY(a.id));
@@ -183,12 +186,17 @@ export default function TakeAssessment() {
     <div className="flex min-h-screen flex-col bg-background">
       <header className="relative flex h-16 items-center gap-4 border-b bg-card px-4 sm:px-8">
         <Button variant="ghost" size="sm" asChild className="h-10 text-muted-foreground">
-          <Link to={lesson.data ? `/lessons/${lesson.data.id}` : '/assessments'}><X />{t.assessment.exit}</Link>
+          <Link
+              to={a.isFinal ? '/final-test' : lesson.data ? `/lessons/${lesson.data.id}` : '/assessments'}><X/>{t.assessment.exit}
+          </Link>
         </Button>
         <span className="h-6 w-px bg-border" />
         <div className="flex min-w-0 flex-col">
           <span className="truncate text-sm font-semibold">{l(a.title)}</span>
-          {lesson.data && <span className="truncate text-xs text-subtle-foreground">{t.common.lessonN(lesson.data.order)} · {l(lesson.data.title)}</span>}
+          {a.isFinal ?
+              <span className="truncate text-xs text-subtle-foreground">{t.finalTest.title}</span> : lesson.data &&
+              <span
+                  className="truncate text-xs text-subtle-foreground">{t.common.lessonN(lesson.data.order)} · {l(lesson.data.title)}</span>}
         </div>
         <span className="flex-1" />
         <span className={cn('hidden items-center gap-1.5 text-xs sm:inline-flex', dirty ? 'text-warning' : 'text-subtle-foreground')}>

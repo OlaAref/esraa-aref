@@ -35,7 +35,8 @@ export default function Submissions() {
   const sById = useMemo(() => new Map((students.data ?? []).map((s) => [s.id, s])), [students.data]);
   const lessonOf = (sub: Submission) => lessons.data?.find((x) => x.id === aById.get(sub.assessmentId)?.lessonId);
 
-  const scoped = (subs.data ?? []).filter((s) => lessonFilter === 'all' || aById.get(s.assessmentId)?.lessonId === lessonFilter);
+    const ctxLabel = (sub: Submission) => (aById.get(sub.assessmentId)?.isFinal ? t.finalTest.title : t.common.lessonN(lessonOf(sub)?.order ?? 0));
+    const scoped = (subs.data ?? []).filter((s) => lessonFilter === 'all' || (lessonFilter === 'final' ? aById.get(s.assessmentId)?.isFinal : aById.get(s.assessmentId)?.lessonId === lessonFilter));
   const counts = { all: scoped.length, need: scoped.filter((s) => s.status === 'submitted').length, graded: scoped.filter((s) => s.status === 'graded').length, late: scoped.filter((s) => s.late).length };
   const list = scoped
     .filter((s) => status === 'all' || (status === 'need' ? s.status === 'submitted' : status === 'graded' ? s.status === 'graded' : s.late))
@@ -97,6 +98,8 @@ export default function Submissions() {
               <SelectTrigger className="h-[38px] w-56" aria-label={t.grading.lesson}><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">{t.grading.allLessons}</SelectItem>
+                  {assessments.data!.some((as) => as.isFinal) &&
+                      <SelectItem value="final">{t.finalTest.title}</SelectItem>}
                 {(lessons.data ?? []).filter((x) => assessments.data!.some((as) => as.lessonId === x.id)).map((x) => (
                   <SelectItem key={x.id} value={x.id}>{String(x.order).padStart(2, '0')} · {l(x.title)}</SelectItem>
                 ))}
@@ -141,7 +144,8 @@ export default function Submissions() {
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="flex justify-between gap-2"><span className="truncate text-sm font-medium">{st ? l(st.name) : s.studentId}</span><span className="whitespace-nowrap text-xs text-subtle-foreground">{s.submittedAt && ago(s.submittedAt)}</span></span>
                     <span className="flex items-center justify-between gap-2">
-                      <span className="truncate text-xs text-muted-foreground">{t.common.lessonN(lessonOf(s)?.order ?? 0)} · {s.status === 'graded' ? `${r.total}/${r.max}` : t.grading.auto(r.autoScore, r.autoMax)}</span>
+                      <span
+                          className="truncate text-xs text-muted-foreground">{ctxLabel(s)} · {s.status === 'graded' ? `${r.total}/${r.max}` : t.grading.auto(r.autoScore, r.autoMax)}</span>
                       {s.status === 'graded' ? <Badge tone="success" className="h-5 text-[11px]">{t.status.graded}</Badge> : s.late ? <Badge tone="warning" className="h-5 text-[11px]">{t.status.late}</Badge> : <Badge tone="primary" className="h-5 text-[11px]">{t.status.toGrade}</Badge>}
                     </span>
                   </span>
@@ -157,7 +161,15 @@ export default function Submissions() {
               {sById.get(current.studentId) && <Avatar initials={l(sById.get(current.studentId)!.initials)} seed={avatarSeed(current.studentId)} size={44} />}
               <span className="flex min-w-[200px] flex-1 flex-col gap-0.5">
                 <span className="text-[17px] font-semibold">{l(sById.get(current.studentId)?.name)}</span>
-                <span className="text-[13px] text-muted-foreground">{t.common.lessonN(lessonOf(current)?.order ?? 0)} · {l(a.title)} · {current.submittedAt && t.grading.submittedAt(date(current.submittedAt, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hour12: false }))}</span>
+                <span
+                    className="text-[13px] text-muted-foreground">{ctxLabel(current)} · {l(a.title)} · {current.submittedAt && t.grading.submittedAt(date(current.submittedAt, {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                }))}</span>
               </span>
               <span className="flex flex-col items-end gap-0.5">
                 <span dir="ltr" className="font-serif text-[32px] leading-none">{preview.total}<span className="text-lg text-subtle-foreground">/{preview.max}</span></span>

@@ -20,6 +20,7 @@ const StudentDashboard = lazy(() => import('@/pages/student/Dashboard'));
 const Lessons = lazy(() => import('@/pages/student/Lessons'));
 const LessonDetail = lazy(() => import('@/pages/student/LessonDetail'));
 const Assessments = lazy(() => import('@/pages/student/Assessments'));
+const FinalTest = lazy(() => import('@/pages/student/FinalTest'));
 const TakeAssessment = lazy(() => import('@/pages/student/TakeAssessment'));
 const Results = lazy(() => import('@/pages/student/Results'));
 const Progress = lazy(() => import('@/pages/student/Progress'));
@@ -99,6 +100,7 @@ const router = createBrowserRouter([
               { path: '/lessons', element: <S><Lessons /></S>, handle: crumb((t) => t.nav.lessons) },
               { path: '/lessons/:lessonId', element: <S><LessonDetail /></S>, handle: crumb((t) => t.nav.lessons) },
               { path: '/assessments', element: <S><Assessments /></S>, handle: crumb((t) => t.nav.assessments) },
+              {path: '/final-test', element: <S><FinalTest/></S>, handle: crumb((t) => t.nav.finalTest)},
               { path: '/assessments/:assessmentId/results', element: <S><Results /></S>, handle: crumb((t) => t.nav.assessments) },
               { path: '/progress', element: <S><Progress /></S>, handle: crumb((t) => t.nav.progress) },
             ],

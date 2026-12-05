@@ -43,6 +43,7 @@ export const en = {
     goHome: 'Go to dashboard',
   },
   nav: {
+      finalTest: 'Final test',
     dashboard: 'Dashboard',
     lessons: 'Lessons',
     assessments: 'Assessments',
@@ -547,6 +548,12 @@ export const en = {
   },
 
   builder: {
+      type: 'Type',
+      typeLesson: 'Lesson assessment',
+      typeFinal: 'Final test',
+      finalNote: 'Students unlock the final test after passing every lesson. There is one final test per course.',
+      createFinal: 'Create the final test',
+      noFinal: 'No final test has been created yet.',
     meta: (q: number, p: number, s: number) => `${q} questions · ${p} points · Published · ${s} submissions`,
     mode: 'Mode',
     edit: 'Edit',
@@ -644,6 +651,26 @@ export const en = {
     selectOne: 'Select a submission to review it.',
   },
 
+    finalTest: {
+        title: 'Final test',
+        subtitle: 'Pass every lesson to qualify for the final test of the course.',
+        lockedTitle: 'The final test is locked',
+        lockedBody: (left: number, total: number) => `Pass ${left} more of ${total} lessons to unlock the final test.`,
+        qualifiedTitle: 'You’re qualified',
+        qualifiedBody: 'You’ve passed every lesson. You can take the final test now.',
+        passedTitle: 'Final test passed',
+        passedBody: (percent: number) => `You passed the final test with ${percent}%. Congratulations!`,
+        failedBody: (percent: number) => `You scored ${percent}% on your last attempt.`,
+        requirements: 'Requirements',
+        passed: 'Passed',
+        notYet: 'Not passed yet',
+        start: 'Start the final test',
+        continue: 'Continue the final test',
+        viewResults: 'View results',
+        unavailable: 'The final test hasn’t been published yet.',
+        meta: (questions: number, points: number, attempts: number, pass: number) => `${questions} questions · ${points} points · ${attempts > 0 ? `${attempts} attempt${attempts === 1 ? '' : 's'}` : 'unlimited attempts'} · pass at ${pass}%`,
+        back: 'Back to final test',
+    },
     about: {
         eyebrow: 'ABOUT ME',
         photoAlt: 'Photo of Esraa Aref',

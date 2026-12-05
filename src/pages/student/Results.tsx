@@ -79,7 +79,9 @@ export default function Results() {
                     <span className="ms-1 text-xs opacity-80">· {t.results.attemptsLeft(attemptsLeft)}</span>}</Button>}
             {failed && !canRetake &&
                 <p className="max-w-[220px] text-xs leading-relaxed text-muted-foreground">{t.results.noAttemptsLeft}</p>}
-            {lesson.data && <Button asChild variant={canRetake ? 'secondary' : 'default'}><Link
+          {a.isFinal ? <Button asChild variant={canRetake ? 'secondary' : 'default'}><Link
+              to="/final-test">{t.finalTest.back}</Link></Button> : lesson.data &&
+              <Button asChild variant={canRetake ? 'secondary' : 'default'}><Link
                 to={`/lessons/${lesson.data.id}`}>{t.results.backToLesson}</Link></Button>}
           <Button variant="secondary" asChild><Link to="/dashboard">{t.results.dashboard}</Link></Button>
         </div>

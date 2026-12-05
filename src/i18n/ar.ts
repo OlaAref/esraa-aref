@@ -46,6 +46,7 @@ export const ar: Dict = {
     goHome: 'الذهاب إلى لوحة التحكم',
   },
   nav: {
+      finalTest: 'الاختبار النهائي',
     dashboard: 'لوحة التحكم',
     lessons: 'الدروس',
     assessments: 'التقييمات',
@@ -550,6 +551,12 @@ export const ar: Dict = {
   },
 
   builder: {
+      type: 'النوع',
+      typeLesson: 'تقييم درس',
+      typeFinal: 'اختبار نهائي',
+      finalNote: 'يُفتح الاختبار النهائي للطلاب بعد اجتياز جميع الدروس. يوجد اختبار نهائي واحد لكل مقرر.',
+      createFinal: 'إنشاء الاختبار النهائي',
+      noFinal: 'لم يُنشأ اختبار نهائي بعد.',
     meta: (q, p, s) => `${q} أسئلة · ${p} درجة · منشور · ${s} تسليمًا`,
     mode: 'الوضع',
     edit: 'تحرير',
@@ -647,6 +654,26 @@ export const ar: Dict = {
     selectOne: 'اختر تسليمًا لمراجعته.',
   },
 
+    finalTest: {
+        title: 'الاختبار النهائي',
+        subtitle: 'اجتز جميع الدروس لتتأهل للاختبار النهائي للمقرر.',
+        lockedTitle: 'الاختبار النهائي مقفل',
+        lockedBody: (left: number, total: number) => `اجتز ${left} من ${total} دروس أخرى لفتح الاختبار النهائي.`,
+        qualifiedTitle: 'أنت مؤهَّل',
+        qualifiedBody: 'لقد اجتزت جميع الدروس، ويمكنك الآن أداء الاختبار النهائي.',
+        passedTitle: 'اجتزت الاختبار النهائي',
+        passedBody: (percent: number) => `اجتزت الاختبار النهائي بنسبة ${percent}%. مبارك!`,
+        failedBody: (percent: number) => `حصلت على ${percent}% في محاولتك الأخيرة.`,
+        requirements: 'المتطلبات',
+        passed: 'تم الاجتياز',
+        notYet: 'لم يُجتز بعد',
+        start: 'ابدأ الاختبار النهائي',
+        continue: 'تابع الاختبار النهائي',
+        viewResults: 'عرض النتيجة',
+        unavailable: 'لم يُنشر الاختبار النهائي بعد.',
+        meta: (questions: number, points: number, attempts: number, pass: number) => `${questions} أسئلة · ${points} درجات · ${attempts > 0 ? `${attempts} محاولات` : 'محاولات غير محدودة'} · النجاح من ${pass}%`,
+        back: 'العودة إلى الاختبار النهائي',
+    },
     about: {
         eyebrow: 'عنّي',
         photoAlt: 'صورة إسراء عارف',

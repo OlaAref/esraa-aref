@@ -8,6 +8,7 @@ import {
   ListChecks,
   SlidersHorizontal,
   TrendingUp,
+  Award,
   type LucideIcon
 } from 'lucide-react';
 import type { Dict } from '@/i18n/en';
@@ -30,6 +31,7 @@ export const navByRole: Record<Role, { main: NavItem[]; account: NavItem[] }> = 
       { to: '/lessons', label: (t) => t.nav.lessons, icon: BookOpen, badge: 'lessons' },
       { to: '/assessments', label: (t) => t.nav.assessments, icon: ClipboardCheck, badge: 'pendingAssessments' },
       { to: '/progress', label: (t) => t.nav.progress, icon: TrendingUp, flip: true },
+      {to: '/final-test', label: (t) => t.nav.finalTest, icon: Award},
     ],
     account: [
       {to: '/about', label: (t) => t.nav.about, icon: UserRound},

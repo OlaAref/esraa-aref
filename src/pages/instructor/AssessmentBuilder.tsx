@@ -34,7 +34,29 @@ function newQuestion(type: QuestionType = 'multiple_choice'): Question {
 }
 
 function newAssessment(lessonId: string, order: number): Assessment {
-  return { id: newId(), lessonId, title: { en: `Lesson ${order} check`, ar: `اختبار الدرس ${order}` }, dueAt: new Date(Date.now() + 14 * 86400000).toISOString(), attempts: 1, passPercent: 60, questions: [newQuestion()] };
+  return {
+    id: newId(),
+    lessonId,
+    isFinal: false,
+    title: {en: `Lesson ${order} check`, ar: `اختبار الدرس ${order}`},
+    dueAt: new Date(Date.now() + 14 * 86400000).toISOString(),
+    attempts: 1,
+    passPercent: 60,
+    questions: [newQuestion()]
+  };
+}
+
+function newFinal(): Assessment {
+  return {
+    id: newId(),
+    lessonId: null,
+    isFinal: true,
+    title: {en: 'Final test', ar: 'الاختبار النهائي'},
+    dueAt: null,
+    attempts: 2,
+    passPercent: 60,
+    questions: [newQuestion()]
+  };
 }
 
 export default function AssessmentBuilder() {
@@ -45,12 +67,13 @@ export default function AssessmentBuilder() {
   const subs = useSubmissions();
   const save = useSaveAssessment();
   const lessonId = params.get('lesson') ?? lessons.data?.find((x) => x.published)?.id ?? lessons.data?.[0]?.id ?? '';
+  const isFinal = params.get('type') === 'final';
   const [draft, setDraft] = useState<Assessment | null>(null);
   const [sel, setSel] = useState(0);
   const [mode, setMode] = useState<'edit' | 'preview'>('edit');
   const [lang, setLang] = useState<Locale>(locale);
 
-  const source = useMemo(() => assessments.data?.find((a) => a.lessonId === lessonId) ?? null, [assessments.data, lessonId]);
+  const source = useMemo(() => assessments.data?.find((a) => (isFinal ? a.isFinal : a.lessonId === lessonId)) ?? null, [assessments.data, lessonId, isFinal]);
   useEffect(() => {
     setDraft(source ? structuredClone(source) : null);
     setSel(0);
@@ -70,9 +93,32 @@ export default function AssessmentBuilder() {
     </Select>
   );
 
+  const typePicker = (
+      <div role="radiogroup" aria-label={t.builder.type} className="flex flex-wrap gap-1.5">
+        {[false, true].map((f) => (
+            <button key={String(f)} type="button" role="radio" aria-checked={isFinal === f}
+                    onClick={() => setParams(f ? {type: 'final'} : {})}
+                    className={cn('h-9 rounded-sm border px-3 text-[13px] font-medium transition-colors', isFinal === f ? 'border-foreground bg-foreground text-background' : 'border-input bg-card hover:border-faint')}>
+              {f ? t.builder.typeFinal : t.builder.typeLesson}
+            </button>
+        ))}
+      </div>
+  );
+
+  if (!draft && isFinal) {
+    return (
+        <div className="page flex flex-col gap-6">
+          {typePicker}
+          <EmptyState title={t.finalTest.title} body={t.builder.noFinal}
+                      action={<Button onClick={() => setDraft(newFinal())}><Plus/>{t.builder.createFinal}</Button>}/>
+        </div>
+    );
+  }
+
   if (!draft) {
     return (
       <div className="page flex flex-col gap-6">
+        {typePicker}
         <div className="max-w-sm">{lessonPicker}</div>
         <EmptyState title={l(lesson.title)} body={t.builder.noAssessment} action={<Button onClick={() => setDraft(newAssessment(lesson.id, lesson.order))}><Plus />{t.builder.createFor}</Button>} />
       </div>
@@ -112,7 +158,8 @@ export default function AssessmentBuilder() {
     <div className="page flex flex-col gap-6 !pt-8">
       <header className="flex flex-wrap items-end justify-between gap-5">
         <div className="flex flex-col gap-2">
-          <span className="text-[13px] text-subtle-foreground">{t.common.lessonN(lesson.order)} · {l(lesson.title)}</span>
+          <span
+              className="text-[13px] text-subtle-foreground">{isFinal ? t.finalTest.title : `${t.common.lessonN(lesson.order)} · ${l(lesson.title)}`}</span>
           <h1 className="font-serif text-[40px] leading-[1.1] tracking-[-0.015em] rtl:leading-[1.35]">{l(draft.title)}</h1>
           <span className="text-[13px] text-muted-foreground">{t.builder.meta(qs.length, totalPts, subCount)}</span>
         </div>
@@ -132,7 +179,9 @@ export default function AssessmentBuilder() {
           <div className="flex flex-[1_1_300px] flex-col gap-4">
             <div className="panel flex flex-col gap-3.5 p-[18px]">
               <span className="text-[13px] font-semibold">{t.builder.settings}</span>
-              <Field label={t.builder.lesson}>{lessonPicker}</Field>
+              <Field label={t.builder.type}>{typePicker}</Field>
+              {isFinal ? <p className="text-[13px] leading-relaxed text-muted-foreground">{t.builder.finalNote}</p> :
+                  <Field label={t.builder.lesson}>{lessonPicker}</Field>}
               <Field label={t.builder.title} htmlFor="ab-title">
                 <Input id="ab-title" className="h-10" value={l(draft.title)} onChange={(e) => setDraft({ ...draft, title: { ...draft.title, [locale]: e.target.value } })} />
               </Field>
