@@ -94,7 +94,7 @@ export default function AssessmentBuilder() {
   );
 
   const typePicker = (
-      <div role="radiogroup" aria-label={t.builder.type} className="flex flex-wrap gap-1.5">
+      <div role="radiogroup" aria-label={t.builder.assessmentType} className="flex flex-wrap gap-1.5">
         {[false, true].map((f) => (
             <button key={String(f)} type="button" role="radio" aria-checked={isFinal === f}
                     onClick={() => setParams(f ? {type: 'final'} : {})}
@@ -179,7 +179,7 @@ export default function AssessmentBuilder() {
           <div className="flex flex-[1_1_300px] flex-col gap-4">
             <div className="panel flex flex-col gap-3.5 p-[18px]">
               <span className="text-[13px] font-semibold">{t.builder.settings}</span>
-              <Field label={t.builder.type}>{typePicker}</Field>
+              <Field label={t.builder.assessmentType}>{typePicker}</Field>
               {isFinal ? <p className="text-[13px] leading-relaxed text-muted-foreground">{t.builder.finalNote}</p> :
                   <Field label={t.builder.lesson}>{lessonPicker}</Field>}
               <Field label={t.builder.title} htmlFor="ab-title">

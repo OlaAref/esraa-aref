@@ -551,7 +551,7 @@ export const ar: Dict = {
   },
 
   builder: {
-      type: 'النوع',
+    assessmentType: 'النوع',
       typeLesson: 'تقييم درس',
       typeFinal: 'اختبار نهائي',
       finalNote: 'يُفتح الاختبار النهائي للطلاب بعد اجتياز جميع الدروس. يوجد اختبار نهائي واحد لكل مقرر.',

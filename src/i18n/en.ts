@@ -548,7 +548,7 @@ export const en = {
   },
 
   builder: {
-      type: 'Type',
+    assessmentType: 'Type',
       typeLesson: 'Lesson assessment',
       typeFinal: 'Final test',
       finalNote: 'Students unlock the final test after passing every lesson. There is one final test per course.',
