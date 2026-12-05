@@ -100,6 +100,10 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             <span className="text-[13px] font-medium">{t.nav.cohortStats(cohort.data?.students.length ?? 0, live, lessons.data?.length ?? 0)}</span>
           </div>
         )}
+        <div className="flex items-center justify-center rounded-md bg-white px-3 py-2">
+          <img src="/tanta-logo.png" alt={l({en: 'Tanta University', ar: 'جامعة طنطا'})} width={150} height={50}
+               className="h-[50px] w-auto max-w-full object-contain"/>
+        </div>
       </div>
     </div>
   );
