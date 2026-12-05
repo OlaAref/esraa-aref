@@ -1,11 +1,12 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import {Link, Navigate, useNavigate, useParams} from 'react-router-dom';
+import {toast} from 'sonner';
 import { Check, MessageSquareText, Minus, X } from 'lucide-react';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ProgressRing } from '@/components/common/ProgressRing';
 import { PageSkeleton } from '@/components/common/States';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { useAssessment, useLesson, useSubmission } from '@/hooks/queries';
+import {useAssessment, useLesson, useStartRetake, useSubmission} from '@/hooks/queries';
 import { useI18n } from '@/i18n';
 import { computeResult } from '@/lib/scoring';
 import { cn } from '@/lib/utils';
@@ -20,6 +21,8 @@ export default function Results() {
   const assessment = useAssessment(assessmentId);
   const sub = useSubmission(assessmentId, studentId);
   const lesson = useLesson(assessment.data?.lessonId ?? '');
+    const retake = useStartRetake();
+    const navigate = useNavigate();
 
   if (assessment.isLoading || sub.isLoading) return <PageSkeleton cards={0} />;
   if (!assessment.data) return <div className="page"><EmptyState title={t.common.notFoundTitle} body={t.assessment.notFound} /></div>;
@@ -33,6 +36,15 @@ export default function Results() {
   const firstName = user ? l(user.name).split(' ')[0] : '';
   const headline = awaiting ? t.results.awaitingTitle : r.percent >= 80 ? t.results.headlineHigh(firstName) : r.percent >= 60 ? t.results.headlineMid : t.results.headlineLow;
   const feedback = s.feedback;
+    const failed = !awaiting && r.pendingManual === 0 && !r.passed;
+    const attemptsLeft = a.attempts > 0 ? Math.max(0, a.attempts - s.attempt) : null;
+    const canRetake = failed && (attemptsLeft === null || attemptsLeft > 0);
+    const startRetake = () => retake.mutate(a.id, {
+        onSuccess: () => {
+            toast.success(t.results.retakeToast);
+            navigate(`/assessments/${a.id}/take`);
+        }, onError: () => toast.error(t.results.retakeError)
+    });
   const ringValue = awaiting ? (r.autoMax ? Math.round((r.autoScore / r.autoMax) * 100) : 0) : r.percent;
 
   const answerText = (q: Question, v: unknown) => {
@@ -62,7 +74,13 @@ export default function Results() {
           </p>
         </div>
         <div className="flex flex-col gap-2.5">
-          {lesson.data && <Button asChild><Link to={`/lessons/${lesson.data.id}`}>{t.results.backToLesson}</Link></Button>}
+            {canRetake &&
+                <Button onClick={startRetake} disabled={retake.isPending}>{t.results.retake}{attemptsLeft !== null &&
+                    <span className="ms-1 text-xs opacity-80">· {t.results.attemptsLeft(attemptsLeft)}</span>}</Button>}
+            {failed && !canRetake &&
+                <p className="max-w-[220px] text-xs leading-relaxed text-muted-foreground">{t.results.noAttemptsLeft}</p>}
+            {lesson.data && <Button asChild variant={canRetake ? 'secondary' : 'default'}><Link
+                to={`/lessons/${lesson.data.id}`}>{t.results.backToLesson}</Link></Button>}
           <Button variant="secondary" asChild><Link to="/dashboard">{t.results.dashboard}</Link></Button>
         </div>
       </section>

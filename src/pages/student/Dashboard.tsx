@@ -23,10 +23,10 @@ export default function StudentDashboard() {
 
   const overall = Math.round(lessons.reduce((a, x) => a + x.progress.percent, 0) / lessons.length);
   const done = lessons.filter((x) => x.status === 'completed').length;
-  const inProgress = lessons.filter((x) => x.status === 'in_progress');
+    const inProgress = lessons.filter((x) => x.status === 'in_progress' && !x.locked);
   const pending = lessons.filter((x) => x.assessment && (!x.submission || x.submission.status === 'draft') && x.status !== 'not_started');
   const nextDue = pending.map((x) => x.assessment!).sort((a, b) => a.dueAt.localeCompare(b.dueAt))[0];
-  const resume = [...inProgress].sort((a, b) => (b.progress.lastAccessedAt ?? '').localeCompare(a.progress.lastAccessedAt ?? ''))[0] ?? lessons.find((x) => x.status === 'not_started');
+    const resume = [...inProgress].sort((a, b) => (b.progress.lastAccessedAt ?? '').localeCompare(a.progress.lastAccessedAt ?? ''))[0] ?? lessons.find((x) => !x.locked && !x.passed);
   const recent = lessons.filter((x) => x.progress.lastAccessedAt).sort((a, b) => b.progress.lastAccessedAt!.localeCompare(a.progress.lastAccessedAt!)).slice(0, 3);
   const graded = lessons.filter((x) => x.result && x.result.pendingManual === 0);
   const avg = graded.length ? Math.round(graded.reduce((a, x) => a + x.result!.percent, 0) / graded.length) : 0;

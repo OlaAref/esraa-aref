@@ -98,6 +98,8 @@ export interface Submission {
   submittedAt: string | null;
   late: boolean;
   savedAt: string | null;
+    /** 1-based attempt number; bumps when the student retakes after failing. */
+    attempt: number;
 }
 
 export interface Student {

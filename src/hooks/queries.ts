@@ -113,6 +113,14 @@ export function useSubmitAssessment() {
     onSuccess: inv,
   });
 }
+
+export function useStartRetake() {
+    const inv = useInvalidateAll();
+    return useMutation({
+        mutationFn: (assessmentId: string) => submissionService.startRetake(assessmentId),
+        onSuccess: inv
+    });
+}
 export function useGradeSubmission() {
   const inv = useInvalidateAll();
   return useMutation({

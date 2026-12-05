@@ -97,5 +97,6 @@ export function toSubmission(r: Row, viewerIsInstructor: boolean): Submission {
     submittedAt: r.submitted_at ?? null,
     late: !!r.late,
     savedAt: r.saved_at ?? null,
+      attempt: r.attempt ?? 1,
   };
 }

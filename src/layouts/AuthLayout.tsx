@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom';
+import {Footer} from '@/components/common/Footer';
 import { LanguageSwitch } from '@/components/common/LanguageSwitch';
 import { LogoMark, Wordmark } from '@/components/common/Logo';
 import { useI18n } from '@/i18n';
@@ -150,6 +151,7 @@ export function AuthLayout() {
         </div>
             <LanguageSwitch className="absolute bottom-6 end-6"/>
       </main>
+          <Footer className="order-3 basis-full border-t border-border/70 bg-background"/>
     </div>
   );
 }

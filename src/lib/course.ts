@@ -6,10 +6,10 @@ import type { LocalizedText } from '@/types';
  */
 export const course = {
   id: 'arm-2026',
-  programme: { en: 'MSc Data Science', ar: 'ماجستير علوم البيانات' } as LocalizedText,
-  title: { en: 'Advanced Research Methods', ar: 'مناهج البحث المتقدمة' } as LocalizedText,
+  programme: {en: 'MSc Educational Technology', ar: 'ماجستير تكنولوجيا التعليم'} as LocalizedText,
+  title: {en: 'Research Methods And Teaching Approaches', ar: 'مناهج البحث وطرق التدريس'} as LocalizedText,
   module: 3,
-  term: { en: 'Autumn 2026', ar: 'خريف 2026' } as LocalizedText,
+  term: {en: ' 2026', ar: ' 2026'} as LocalizedText,
   termStart: '2026-09-28',
   weeks: 14,
   get week() {

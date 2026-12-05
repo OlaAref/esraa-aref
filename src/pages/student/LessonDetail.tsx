@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, ClipboardCheck, Clock, FileText, Monitor, Play } from 'lucide-react';
+import {ArrowLeft, ArrowRight, Check, ClipboardCheck, Clock, FileText, Lock, Monitor, Play} from 'lucide-react';
 import { EmptyState } from '@/components/common/EmptyState';
 import {QrCode} from '@/components/common/QrCode';
 import { SectionHeading } from '@/components/common/PageHeader';
@@ -12,7 +12,9 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { useUpdateProgress } from '@/hooks/queries';
+import {toast} from 'sonner';
+import {useStartRetake, useUpdateProgress} from '@/hooks/queries';
+import {contentDone} from '@/lib/progress';
 import { useStudentLessons, type StudentLesson } from '@/hooks/useStudentLessons';
 import { useI18n } from '@/i18n';
 import { formatBytes, formatClock } from '@/lib/time';
@@ -102,6 +104,7 @@ export default function LessonDetail() {
   const { t, l, locale, date } = useI18n();
   const { data, isLoading, isError, refetch } = useStudentLessons();
   const updateProgress = useUpdateProgress();
+    const retake = useStartRetake();
   const [page, setPage] = useState(1);
   const [seconds, setSeconds] = useState(0);
   const [pages, setPages] = useState(0);
@@ -116,7 +119,8 @@ export default function LessonDetail() {
       setPage(lesson.progress.slidePage || 1);
       setSeconds(lesson.progress.videoSeconds);
       setPages(lesson.presentation?.pageCount ?? 0);
-      setVideoLen(lesson.videoDurationSeconds);
+        // Unknown length (embedded video) that was already marked as watched stays marked.
+        setVideoLen(lesson.videoDurationSeconds || (lesson.progress.videoSeconds >= 1 ? lesson.progress.videoSeconds : 0));
       window.scrollTo({ top: 0 });
     }
   }, [lesson]);
@@ -137,6 +141,20 @@ export default function LessonDetail() {
     updateProgress.mutate({ lessonId: lesson.id, patch: { ...patch, lastAccessedAt: new Date().toISOString(), percent: Math.max(lesson.progress.percent, computePercent(lesson, p, pages, s, len)) } });
   };
 
+    if (lesson.locked && lesson.blockedBy) {
+        const b = lesson.blockedBy;
+        return (
+            <div className="page">
+                <EmptyState
+                    icon={<Lock className="size-8 text-faint"/>}
+                    title={t.lesson.lockedTitle}
+                    body={t.lesson.lockedBody(b.order)}
+                    action={<Button asChild><Link to={`/lessons/${b.id}`}>{t.lesson.lockedGo(b.order)}</Link></Button>}
+                />
+            </div>
+        );
+    }
+
   const idx = data!.findIndex((x) => x.id === lesson.id);
   const prev = data![idx - 1];
   const next = data![idx + 1];
@@ -144,6 +162,11 @@ export default function LessonDetail() {
   const totalPts = a?.questions.reduce((s, q) => s + q.points, 0) ?? 0;
   const submitted = lesson.submission && lesson.submission.status !== 'draft';
   const graded = lesson.submission?.status === 'graded';
+    const failed = graded && !!lesson.result && !lesson.result.passed;
+    const attemptsUsed = lesson.submission?.attempt ?? 1;
+    const attemptsLeft = a && a.attempts > 0 ? Math.max(0, a.attempts - attemptsUsed) : null;
+    const canRetake = failed && (attemptsLeft === null || attemptsLeft > 0);
+    const left = attemptsLeft === null ? t.lesson.unlimitedAttempts : t.lesson.attemptsLeft(attemptsLeft);
   const percent = Math.max(lesson.progress.percent, computePercent(lesson, page, pages, seconds, videoLen));
 
   const outline = [
@@ -245,13 +268,25 @@ export default function LessonDetail() {
                     <span className="text-[13px] text-muted-foreground">{t.lesson.assessmentMeta(a.questions.length, totalPts, date(a.dueAt, { weekday: 'long', day: 'numeric', month: 'long' }))}</span>
                   </div>
                   {submitted ? (
-                    <Button asChild variant="secondary"><Link to={`/assessments/${a.id}/results`}>{t.lesson.viewResults}</Link></Button>
+                      <div className="flex flex-wrap gap-2.5">
+                          {canRetake && <Button onClick={() => retake.mutate(a.id, {
+                              onSuccess: () => toast.success(t.results.retakeToast),
+                              onError: () => toast.error(t.results.retakeError)
+                          })} disabled={retake.isPending}>{t.lesson.retake}</Button>}
+                          <Button asChild variant="secondary"><Link
+                              to={`/assessments/${a.id}/results`}>{t.lesson.viewResults}</Link></Button>
+                      </div>
                   ) : (
                     <Button asChild>
                       <Link to={`/assessments/${a.id}/take`}>{lesson.submission ? t.lesson.continue : t.lesson.start}<ArrowRight className="rtl-flip" /></Link>
                     </Button>
                   )}
                 </div>
+                  {(lesson.passed || submitted || !contentDone(lesson, lesson.progress)) && (
+                      <p className="border-b bg-surface px-6 py-3 text-[13px] text-muted-foreground">
+                          {lesson.passed ? t.lesson.passedBadge : failed ? t.lesson.failedRetake(a.passPercent, canRetake ? left : t.lesson.noAttemptsLeft) : submitted && !graded ? t.lesson.awaitingReview : t.lesson.contentFirst}
+                      </p>
+                  )}
                 <Table className="min-w-[520px]">
                   <TableHeader>
                     <tr>
@@ -286,7 +321,15 @@ export default function LessonDetail() {
                 <span className="font-serif text-xl leading-snug">{l(prev.title)}</span>
               </Link>
             ) : <span />}
-            {next && (
+              {next && next.locked ? (
+                  <div aria-disabled="true" title={t.lesson.nextLockedHint}
+                       className="panel flex flex-col items-end gap-1.5 px-5 py-[18px] text-end opacity-60">
+                      <span className="inline-flex items-center gap-1.5 text-xs text-subtle-foreground"><Lock
+                          className="size-3.5"/>{t.lesson.next} · {t.common.lessonN(next.order)}</span>
+                      <span className="font-serif text-xl leading-snug">{l(next.title)}</span>
+                      <span className="text-xs text-subtle-foreground">{t.lesson.nextLockedHint}</span>
+                  </div>
+              ) : next && (
               <Link to={`/lessons/${next.id}`} className="panel flex flex-col items-end gap-1.5 px-5 py-[18px] text-end transition-shadow hover:shadow-raised">
                 <span className="inline-flex items-center gap-1.5 text-xs text-subtle-foreground">{t.lesson.next} · {t.common.lessonN(next.order)}<ArrowRight className="rtl-flip size-3.5" /></span>
                 <span className="font-serif text-xl leading-snug">{l(next.title)}</span>

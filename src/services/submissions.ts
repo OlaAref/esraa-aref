@@ -6,13 +6,16 @@ import { toSubmission } from './mappers';
 const map = (r: Record<string, unknown>) => toSubmission(r, session.role === 'instructor');
 
 export class SubmissionError extends Error {
-  constructor(public code: 'already_submitted' | 'unavailable' | 'unknown', message?: string) {
+    constructor(public code: 'already_submitted' | 'unavailable' | 'locked' | 'no_attempts' | 'already_passed' | 'unknown', message?: string) {
     super(message ?? code);
   }
 }
 
 function rpcError(e: { message: string; code?: string }) {
   if (/already submitted/i.test(e.message)) return new SubmissionError('already_submitted');
+    if (/lesson locked/i.test(e.message)) return new SubmissionError('locked');
+    if (/no attempts left/i.test(e.message)) return new SubmissionError('no_attempts');
+    if (/already passed/i.test(e.message)) return new SubmissionError('already_passed');
   if (/not available/i.test(e.message)) return new SubmissionError('unavailable');
   return new SubmissionError('unknown', e.message);
 }
@@ -57,6 +60,13 @@ export const submissionService = {
     if (error) throw rpcError(error);
     return map(data);
   },
+
+    /** Archives a failed, graded attempt and opens a fresh draft (limited by the assessment's attempts). */
+    async startRetake(assessmentId: string): Promise<Submission> {
+        const {data, error} = await supabase.rpc('start_retake', {p_assessment_id: assessmentId});
+        if (error) throw rpcError(error);
+        return map(data);
+    },
 
   /** Saves marks and feedback; `release` publishes the grade to the student. */
   async grade(id: string, patch: Pick<Submission, 'manualScores' | 'questionComments' | 'feedback'>, release: boolean): Promise<void> {

@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Cloud, Flag, Save, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { LanguageSwitch } from '@/components/common/LanguageSwitch';
+import {Footer} from '@/components/common/Footer';
 import { EmptyState } from '@/components/common/EmptyState';
 import { PageSkeleton } from '@/components/common/States';
 import { ThemeToggle } from '@/components/common/ThemeToggle';
@@ -16,6 +17,7 @@ import { useI18n } from '@/i18n';
 import { hasAnswer, wordCount } from '@/lib/scoring';
 import { formatTime } from '@/lib/time';
 import { cn } from '@/lib/utils';
+import {useStudentLessons} from '@/hooks/useStudentLessons';
 import { useAuth } from '@/providers/auth';
 import { SubmissionError } from '@/services/submissions';
 import type { AnswerValue, Question } from '@/types';
@@ -90,6 +92,7 @@ export default function TakeAssessment() {
   const assessment = useAssessment(assessmentId);
   const lesson = useLesson(assessment.data?.lessonId ?? '');
   const existing = useSubmission(assessmentId, studentId);
+    const studentLessons = useStudentLessons();
   const saveDraft = useSaveDraft();
   const submit = useSubmitAssessment();
 
@@ -123,10 +126,13 @@ export default function TakeAssessment() {
   const questions = assessment.data?.questions ?? [];
   const answeredCount = useMemo(() => questions.filter((q) => hasAnswer({ answers }, q)).length, [questions, answers]);
 
-  if (assessment.isLoading || existing.isLoading || (assessment.data && !ready)) return <PageSkeleton cards={0} />;
+    if (assessment.isLoading || existing.isLoading || studentLessons.isLoading || (assessment.data && !ready)) return <PageSkeleton
+        cards={0}/>;
   if (!assessment.data) {
     return <div className="page"><EmptyState title={t.common.notFoundTitle} body={t.assessment.notFound} action={<Button variant="secondary" asChild><Link to="/assessments">{t.nav.assessments}</Link></Button>} /></div>;
   }
+    if (studentLessons.data?.find((x) => x.id === assessment.data!.lessonId)?.locked) return <Navigate
+        to={`/lessons/${assessment.data.lessonId}`} replace/>;
   if (existing.data && existing.data.status !== 'draft') return <Navigate to={`/assessments/${assessmentId}/results`} replace />;
 
   const a = assessment.data;
@@ -158,6 +164,7 @@ export default function TakeAssessment() {
       await submit.mutateAsync({ assessmentId: a.id, studentId, answers });
     } catch (err) {
       if (err instanceof SubmissionError && err.code === 'already_submitted') navigate(`/assessments/${a.id}/results`, { replace: true });
+        if (err instanceof SubmissionError && err.code === 'locked') navigate(`/lessons/${a.lessonId}`, {replace: true});
       return;
     }
     localStorage.removeItem(LOCAL_KEY(a.id));
@@ -259,6 +266,8 @@ export default function TakeAssessment() {
           </div>
         </section>
       </div>
+
+        <Footer className="border-t border-border/70 bg-card"/>
 
       <Dialog open={confirm} onOpenChange={(o) => !submit.isPending && setConfirm(o)}>
         <DialogContent>

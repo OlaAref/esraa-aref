@@ -1,4 +1,5 @@
 import { Outlet, useMatches } from 'react-router-dom';
+import {Footer} from '@/components/common/Footer';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { TopBar } from '@/components/layout/TopBar';
 import { useI18n } from '@/i18n';
@@ -21,6 +22,7 @@ export function AppLayout() {
         <main id="main" className="flex-1">
           <Outlet />
         </main>
+          <Footer className="border-t border-border/70"/>
       </div>
     </div>
   );
