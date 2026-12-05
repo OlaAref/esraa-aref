@@ -3,7 +3,7 @@ import type { Dict } from './en';
 
 /** Arabic UI strings (Modern Standard Arabic). Same shape as `en.ts`. */
 export const ar: Dict = {
-  brand: { name: 'Folio', teach: 'للمحاضرين' },
+    brand: {name: 'EsraaAref', teach: 'للمحاضرين'},
   notify: {
     graded: (n: number) => `اعتُمدت نتيجتك في الدرس ${n}`,
     due: (n: number) => `اقترب موعد تسليم تقييم الدرس ${n}`,
@@ -11,7 +11,7 @@ export const ar: Dict = {
   },
   setup: {
     title: 'اربط Supabase',
-    body: 'يحتاج Folio إلى مشروع Supabase. انسخ ‎.env.example‎ إلى ‎.env.local‎ واملأ VITE_SUPABASE_URL وVITE_SUPABASE_PUBLISHABLE_KEY ثم أعد تشغيل خادم التطوير.',
+      body: 'يحتاج EsraaAref إلى مشروع Supabase. انسخ ‎.env.example‎ إلى ‎.env.local‎ واملأ VITE_SUPABASE_URL وVITE_SUPABASE_PUBLISHABLE_KEY ثم أعد تشغيل خادم التطوير.',
   },
   common: {
     saveFailed: 'تعذّر الحفظ. تحقق من اتصالك وحاول مجددًا.',
@@ -125,7 +125,7 @@ export const ar: Dict = {
     linkInvalidTitle: 'انتهت صلاحية هذا الرابط',
     linkInvalidBody: 'يعمل رابط إعادة التعيين مرة واحدة وتنتهي صلاحيته بعد وقت قصير. اطلب رابطًا جديدًا.',
     requestNewLink: 'طلب رابط جديد',
-    tagline: 'رحلة الماجستير، درسًا تلو الآخر.',
+      tagline: 'تصميم بيئة تعلم الكترونية قائمة على الواقع المعزز لتنمية مهارات تصميم وإنتاج تكنولوجيا الهولوجرام لدى طلاب الدراسات العليا',
     pitch: 'شرائح ومحاضرات وتقييمات لكل مقرر، وتقدّمك محفوظ في مكان واحد هادئ.',
     prototypeNote: 'نموذج المرحلة الأولى · تسجيل الدخول محاكاة ولا يُحفظ أي شيء',
     welcomeBack: 'مرحبًا بعودتك',
@@ -143,7 +143,7 @@ export const ar: Dict = {
     signingIn: 'جارٍ تسجيل الدخول…',
     demoAccounts: 'حسابات تجريبية · املأ ثم سجّل الدخول',
     wrongHint: 'استخدم كلمة المرور «wrong» لرؤية حالة الخطأ.',
-    newHere: 'جديد على Folio؟',
+      newHere: 'جديد على EsraaAref؟',
     createAccount: 'أنشئ حسابًا',
     missingFields: 'أدخل بريدك الإلكتروني وكلمة المرور لتسجيل الدخول.',
     invalid: 'البريد الإلكتروني وكلمة المرور غير متطابقين. تحقّق من الكتابة أو أعد تعيين كلمة المرور.',
@@ -162,7 +162,7 @@ export const ar: Dict = {
     creating: 'جارٍ إنشاء الحساب…',
     haveAccount: 'لديك حساب بالفعل؟',
     resetTitle: 'إعادة تعيين كلمة المرور',
-    resetSub: 'أدخل البريد الذي تستخدمه في Folio وسنرسل لك رابطًا لاختيار كلمة مرور جديدة.',
+      resetSub: 'أدخل البريد الذي تستخدمه في EsraaAref وسنرسل لك رابطًا لاختيار كلمة مرور جديدة.',
     resetEmailError: 'أدخل البريد المسجّل في حسابك.',
     sendLink: 'إرسال رابط إعادة التعيين',
     sending: 'جارٍ الإرسال…',
@@ -173,7 +173,7 @@ export const ar: Dict = {
     resend: 'إعادة إرسال البريد',
     resent: 'أُعيد الإرسال',
     welcomeToast: (name) => `تم تسجيل الدخول باسم ${name}`,
-    accountCreated: 'أُنشئ الحساب. مرحبًا بك في Folio.',
+      accountCreated: 'أُنشئ الحساب. مرحبًا بك في EsraaAref.',
   },
 
   dashboard: {

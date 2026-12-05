@@ -1,7 +1,7 @@
 import type { LocalizedText } from '@/types';
 
 /**
- * Course metadata. Folio currently hosts a single module, so this lives in
+ * Course metadata. EsraaAref currently hosts a single module, so this lives in
  * config rather than a table. Adjust the term dates each term.
  */
 export const course = {

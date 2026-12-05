@@ -2,7 +2,7 @@ import type { Config } from 'tailwindcss';
 import animate from 'tailwindcss-animate';
 
 /**
- * Folio design tokens ("Quiet editorial").
+ * EsraaAref design tokens ("Quiet editorial").
  * Colours live as HSL CSS variables in src/index.css so light/dark themes and the
  * student (forest) / instructor (indigo) accents can be swapped at runtime.
  */

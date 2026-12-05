@@ -1,6 +1,6 @@
 /** English UI strings. `ar.ts` must provide the same shape (enforced by the Dict type). */
 export const en = {
-  brand: { name: 'Folio', teach: 'Teach' },
+    brand: {name: 'EsraaAref', teach: 'Teach'},
   notify: {
     graded: (n: number) => `Your Lesson ${n} result has been released`,
     due: (n: number) => `The Lesson ${n} assessment is due soon`,
@@ -8,7 +8,7 @@ export const en = {
   },
   setup: {
     title: 'Connect Supabase',
-    body: 'Folio needs a Supabase project. Copy .env.example to .env.local, fill in VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY, then restart the dev server.',
+      body: 'EsraaAref needs a Supabase project. Copy .env.example to .env.local, fill in VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY, then restart the dev server.',
   },
   common: {
     saveFailed: 'Couldn’t save. Check your connection and try again.',
@@ -122,7 +122,7 @@ export const en = {
     linkInvalidTitle: 'This link has expired',
     linkInvalidBody: 'Password reset links work once and expire after a short time. Request a new one.',
     requestNewLink: 'Request a new link',
-    tagline: 'Your Master’s, one lesson at a time.',
+      tagline: 'Design an E-learning Environment Based on Augmented Reality to Develop Skills Design and Production of Hologram Technology for Postgraduate Students',
     pitch: 'Slides, lectures and assessments for every module, with your progress kept in one calm place.',
     prototypeNote: 'Phase 1 prototype · sign-in is simulated and nothing is stored',
     welcomeBack: 'Welcome back',
@@ -140,7 +140,7 @@ export const en = {
     signingIn: 'Signing in…',
     demoAccounts: 'Demo accounts · fill and sign in',
     wrongHint: 'Use the password “wrong” to see the error state.',
-    newHere: 'New to Folio?',
+      newHere: 'New to EsraaAref?',
     createAccount: 'Create an account',
     missingFields: 'Enter your email and password to sign in.',
     invalid: 'That email and password don’t match. Check for typos or reset your password.',
@@ -159,7 +159,7 @@ export const en = {
     creating: 'Creating account…',
     haveAccount: 'Already have an account?',
     resetTitle: 'Reset your password',
-    resetSub: 'Enter the email you use for Folio and we’ll send you a link to choose a new password.',
+      resetSub: 'Enter the email you use for EsraaAref and we’ll send you a link to choose a new password.',
     resetEmailError: 'Enter the email address on your account.',
     sendLink: 'Send reset link',
     sending: 'Sending…',
@@ -170,7 +170,7 @@ export const en = {
     resend: 'Resend the email',
     resent: 'Sent again',
     welcomeToast: (name: string) => `Signed in as ${name}`,
-    accountCreated: 'Account created. Welcome to Folio.',
+      accountCreated: 'Account created. Welcome to EsraaAref.',
   },
 
   dashboard: {

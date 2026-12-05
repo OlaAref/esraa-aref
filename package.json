@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Folio — Master's degree learning platform. Phase 1: frontend prototype with mock data.",
+  "description": "EsraaAref — Master's degree learning platform. Phase 1: frontend prototype with mock data.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

@@ -1,4 +1,4 @@
-# Folio — Master's Learning Platform
+# EsraaAref — Master's Learning Platform
 
 A bilingual (English / Arabic) learning platform for a Master's module: lessons with PDF slides and a recorded lecture, assessments with auto and manual marking, and dashboards for students and instructors. The backend is Supabase (Auth, Postgres with row-level security, Storage).
 

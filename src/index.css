@@ -179,3 +179,34 @@
     @apply rtl:-scale-x-100;
   }
 }
+
+/* Floating snowball background (auth aside) */
+@keyframes ea-float {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(var(--dx), var(--dy));
+    }
+    50% {
+        transform: translate(calc(var(--dx) * -.6), calc(var(--dy) * 1.3));
+    }
+    75% {
+        transform: translate(calc(var(--dx) * .5), calc(var(--dy) * -.8));
+    }
+}
+
+@keyframes ea-drift {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(10%, -8%) scale(1.18);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ea-anim {
+        animation: none !important;
+    }
+}
